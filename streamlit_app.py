@@ -127,11 +127,11 @@ st.markdown("""
 <style>
     .stApp { background-color: #000000 !important; background-image: radial-gradient(circle at 50% 15%, rgba(255, 60, 60, 0.12) 0%, transparent 60%), radial-gradient(circle at 85% 80%, rgba(0, 120, 255, 0.06) 0%, transparent 50%) !important; color: #ffffff !important; }
     
-    /* Fix: Native Container Override to replace broken custom HTML cards */
+    /* Native Container Override to replace broken custom HTML cards */
     div[data-testid="stVBlockBorderContainer"] { background: rgba(10, 12, 18, 0.65) !important; backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.09) !important; border-radius: 20px !important; padding: 22px !important; box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.8) !important; margin-bottom: 15px; }
     
-    /* Fix: Force invisible text inputs and labels to be bright white */
-    label, p, div[data-testid="stWidgetLabel"] p { color: #ffffff !important; font-weight: 500 !important; }
+    /* Fix: Explicitly force lists, items, text elements, and spans to remain bright white */
+    label, p, li, span, a, div[data-testid="stWidgetLabel"] p { color: #ffffff !important; font-weight: 500 !important; }
     
     .system-title { font-size: 2.6rem; font-weight: 900; letter-spacing: 10px; text-align: center; text-transform: uppercase; background: linear-gradient(135deg, #ffffff 0%, #ffaa00 50%, #ff3333 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 3px; }
     .system-subtitle { font-size: 0.75rem; color: #888888 !important; text-transform: uppercase; letter-spacing: 4px; text-align: center; margin-bottom: 25px; }
@@ -156,7 +156,7 @@ col_left, col_mid, col_right = st.columns([2.8, 4.7, 2.5], gap="large")
 
 # ================= LEFT COLUMN: INGESTION ENGINE =================
 with col_left:
-    # 1. Brain Config Module (Using Native Border Containers now)
+    # 1. Brain Config Module
     with st.container(border=True):
         st.markdown("### 🧠 BRAIN CONFIGURATION")
         selected_model = st.selectbox(
@@ -294,10 +294,9 @@ with col_mid:
 with col_right:
     st.markdown("### 📊 DASHBOARD METRICS")
     st.markdown(f"<div class='metric-card'><div class='metric-title'>Inference Latency</div><div class='metric-value'>{st.session_state.response_time}</div></div>", unsafe_allow_html=True)
-    st.write("") # Clean separation spacing instead of raw HTML break tags
+    st.write("") # Structural visual padding
     st.markdown(f"<div class='metric-card'><div class='metric-title'>Total Nodes Indexed</div><div class='metric-value'>{st.session_state.node_count}</div></div>", unsafe_allow_html=True)
     
     st.write("") 
-    # Fix: Separated Markdown header completely from html spacers to avoid literal syntax errors
     st.markdown("### 📑 VERIFIED RETRIEVAL MATRIX")
     st.markdown(st.session_state.source_reference, unsafe_allow_html=True)
